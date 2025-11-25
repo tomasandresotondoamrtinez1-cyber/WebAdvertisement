@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio web para ver anuncios</title>
+    <style>
+        /* Estilos generales de la página */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos para los espacios de Anuncios (Simulación) */
+        .ad-space {
+            background-color: #e0e0e0;
+            border: 2px dashed #999;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 20px auto;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .ad-label {
+            font-size: 12px;
+            background: #999;
+            color: white;
+            padding: 2px 5px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Tamaños estándar de anuncios (IAB) */
+        .leaderboard {
+            width: 728px;
+            height: 90px;
+            max-width: 100%;
+        }
+
+        .rectangle {
+            width: 300px;
+            height: 250px;
+            display: inline-flex; /* Para ponerlos uno al lado del otro */
+            margin: 10px;
+        }
+
+        .skyscraper {
+            width: 160px;
+            height: 600px;
+        }
+
+        /* Botón para simular recarga */
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 30px 0;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Título solicitado -->
+        <h1>Sitio web para ver anuncios</h1>
+    </header>
+
+    <div class="container">
+        <p>Bienvenido. Aquí es donde se muestran los anuncios.</p>
+
+        <!-- Espacio de anuncio superior (Leaderboard) -->
+        <div class="ad-space leaderboard" id="ad-top">
+            <span class="ad-label">Anuncio</span>
+            <span class="ad-content">Espacio Publicitario 728x90</span>
+        </div>
+
+        <hr>
+
+        <h2>Galería de Anuncios</h2>
+        
+        <!-- Bloque de anuncios rectangulares -->
+        <div>
+            <div class="ad-space rectangle">
+                <span class="ad-label">Publicidad</span>
+                <span class="ad-content">Compra aquí<br>300x250</span>
+            </div>
+
+            <div class="ad-space rectangle">
+                <span class="ad-label">Publicidad</span>
+                <span class="ad-content">Oferta Especial<br>300x250</span>
+            </div>
+
+            <div class="ad-space rectangle">
+                <span class="ad-label">Publicidad</span>
+                <span class="ad-content">Visita este sitio<br>300x250</span>
+            </div>
+        </div>
+
+        <!-- Botón interactivo -->
+        <button onclick="cambiarAnuncios()">⟳ Cargar nuevos anuncios</button>
+
+        <p>El contenido principal de la página iría aquí, rodeado de publicidad.</p>
+    </div>
+
+    <script>
+        // Esta función simula que los anuncios cambian
+        function cambiarAnuncios() {
+            const mensajes = [
+                "¡Compra Ya!", 
+                "50% de Descuento", 
+                "El mejor producto", 
+                "Click aquí", 
+                "Viaja barato", 
+                "Gana dinero",
+                "Oferta Limitada"
+            ];
+
+            const colores = ["#ffcccc", "#ccffcc", "#ccccff", "#ffffcc", "#e0e0e0"];
+            
+            // Selecciona todos los cuadros de anuncios
+            const anuncios = document.querySelectorAll('.ad-space');
+
+            anuncios.forEach(anuncio => {
+                // Cambia el color de fondo al azar
+                const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+                anuncio.style.backgroundColor = colorAleatorio;
+
+                // Cambia el texto interno (si tiene la clase ad-content dentro)
+                const contenido = anuncio.querySelector('.ad-content');
+                if(contenido) {
+                    const mensajeAleatorio = mensajes[Math.floor(Math.random() * mensajes.length)];
+                    contenido.innerHTML = mensajeAleatorio;
+                }
+            });
+
+            alert("¡Nuevos anuncios cargados!");
+        }
+    </script>
+</body>
+</html>
